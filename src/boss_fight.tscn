@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://bc6ibnor2o35n"]
+
+[ext_resource type="Shader" uid="uid://dt225fp2bp0aj" path="res://assets/shaders/canvas_item/water.gdshader" id="1_yxhha"]
+[ext_resource type="Texture2D" uid="uid://bs4wogalobvxc" path="res://assets/cubemaps/sky_93_2k.png" id="2_yxhha"]
+[ext_resource type="PackedScene" uid="uid://bifliftehbe1d" path="res://src/player.tscn" id="3_wfqs3"]
+[ext_resource type="PackedScene" uid="uid://bbhgsjf285joj" path="res://src/boss.tscn" id="4_tinkb"]
+[ext_resource type="AudioStream" uid="uid://cwcr7x4h5232a" path="res://assets/sound/music/Fantasy Choir 3.wav" id="5_r4jvu"]
+
+[sub_resource type="Environment" id="Environment_tinkb"]
+background_mode = 3
+glow_enabled = true
+glow_hdr_threshold = 0.3
+glow_hdr_scale = 1.05
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tinkb"]
+noise_type = 2
+frequency = 0.033
+fractal_octaves = 10
+fractal_gain = 0.985
+fractal_weighted_strength = 0.7
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qu4tw"]
+noise = SubResource("FastNoiseLite_tinkb")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfqs3"]
+shader = ExtResource("1_yxhha")
+shader_parameter/hdri_texture = ExtResource("2_yxhha")
+shader_parameter/hdri_intensity = 1.0
+shader_parameter/projection_scale = 10.61000050071512
+shader_parameter/camera_rotation = Vector3(1.645, -2.235, 0)
+shader_parameter/projection_center = Vector2(0.5, 0.5)
+shader_parameter/normal_map = SubResource("NoiseTexture2D_qu4tw")
+shader_parameter/displacement_strength = 0.0150000007125
+shader_parameter/normal_map_scale = 1.50500006822762
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxhha"]
+size = Vector2(3314, 20)
+
+[node name="BossFight" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tinkb")
+
+[node name="Water" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_wfqs3")
+offset_left = -2395.0
+offset_top = -2395.0
+offset_right = 2435.0
+offset_bottom = 2435.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -900)
+shape = SubResource("RectangleShape2D_yxhha")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 900)
+shape = SubResource("RectangleShape2D_yxhha")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-900, 0)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_yxhha")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(900, 0)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_yxhha")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("3_wfqs3")]
+position = Vector2(-1180, 1535)
+
+[node name="Label" type="Label" parent="."]
+offset_top = 1040.0
+offset_right = 770.0
+offset_bottom = 1084.6667
+theme_override_colors/font_color = Color(1, 0, 0.016666412, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 32
+text = "Tip: Only vulnerable to projectile throw after dash or wisps"
+
+[node name="Boss" parent="." instance=ExtResource("4_tinkb")]
+position = Vector2(0, -347)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_r4jvu")
+autoplay = true

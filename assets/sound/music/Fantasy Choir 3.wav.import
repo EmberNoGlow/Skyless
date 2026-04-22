@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cwcr7x4h5232a"
+path="res://.godot/imported/Fantasy Choir 3.wav-91d5c1415376687501f3795396982f28.sample"
+
+[deps]
+
+source_file="res://assets/sound/music/Fantasy Choir 3.wav"
+dest_files=["res://.godot/imported/Fantasy Choir 3.wav-91d5c1415376687501f3795396982f28.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

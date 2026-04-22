@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://mb0afm73niwd"]
+
+[ext_resource type="Script" uid="uid://cd0d08bvh3cub" path="res://src/soul.gd" id="1_l1fpq"]
+
+[sub_resource type="Gradient" id="Gradient_b53p7"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.24444444, 0.7037037)
+colors = PackedColorArray(2.1168277, 2.1168277, 2.1168277, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l1fpq"]
+gradient = SubResource("Gradient_b53p7")
+width = 16
+height = 16
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_b53p7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5383305, 1), 0.0, 0.0, 0, 0, Vector2(0.7597956, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_l1fpq"]
+curve = SubResource("Curve_b53p7")
+
+[sub_resource type="Gradient" id="Gradient_l1fpq"]
+offsets = PackedFloat32Array(0, 0.41237113, 0.78350514)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.42000002, 0.42000002, 1, 0.42000002, 0.5843333, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gthni"]
+gradient = SubResource("Gradient_l1fpq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b53p7"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+orbit_velocity_min = -0.3099999
+orbit_velocity_max = 0.1800001
+gravity = Vector3(0, -25, 0)
+scale_min = 4.75
+scale_max = 4.75
+color_ramp = SubResource("GradientTexture1D_gthni")
+alpha_curve = SubResource("CurveTexture_l1fpq")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b53p7"]
+radius = 60.0
+
+[node name="Soul" type="Node2D"]
+script = ExtResource("1_l1fpq")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 29)
+texture = SubResource("GradientTexture2D_l1fpq")
+lifetime = 3.0
+preprocess = 0.5
+process_material = SubResource("ParticleProcessMaterial_b53p7")
+
+[node name="Area2D" type="Area2D" parent="."]
+light_mask = 3
+visibility_layer = 3
+collision_layer = 3
+collision_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_b53p7")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

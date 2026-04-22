@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://bbhgsjf285joj"]
+
+[ext_resource type="Script" uid="uid://pnm0xad4n6ub" path="res://src/boss.gd" id="1_nd48r"]
+[ext_resource type="Script" uid="uid://6vo4ujpegyq3" path="res://src/health_component.gd" id="2_kfnb0"]
+[ext_resource type="PackedScene" uid="uid://bwm1u73cjyoeb" path="res://src/utils/bar.tscn" id="3_ii0eo"]
+[ext_resource type="Texture2D" uid="uid://bpug3yiqlrsbp" path="res://assets/enemy/boss.png" id="4_s4gfq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ca4kj"]
+radius = 76.0
+height = 228.0
+
+[node name="Boss" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_nd48r")
+
+[node name="ray_handle" type="Node2D" parent="."]
+scale = Vector2(8, 8)
+
+[node name="rect" type="ColorRect" parent="ray_handle"]
+offset_top = -1.0
+offset_right = 399.0
+offset_bottom = 1.0
+color = Color(0, 0, 0, 0)
+
+[node name="rect2" type="ColorRect" parent="ray_handle"]
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 400.0
+offset_bottom = 1.0
+rotation = 1.5707964
+color = Color(0, 0, 0, 0)
+
+[node name="rect3" type="ColorRect" parent="ray_handle"]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 400.0
+offset_bottom = 3.0
+rotation = 3.1415927
+color = Color(0, 0, 0, 0)
+
+[node name="rect4" type="ColorRect" parent="ray_handle"]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 398.0
+offset_bottom = 3.0
+rotation = 4.712389
+color = Color(0, 0, 0, 0)
+
+[node name="Ray" type="RayCast2D" parent="ray_handle"]
+target_position = Vector2(0, 400)
+collision_mask = 2
+
+[node name="Ray2" type="RayCast2D" parent="ray_handle"]
+target_position = Vector2(400, 0)
+collision_mask = 2
+
+[node name="Ray3" type="RayCast2D" parent="ray_handle"]
+target_position = Vector2(-400, 0)
+collision_mask = 2
+
+[node name="Ray4" type="RayCast2D" parent="ray_handle"]
+target_position = Vector2(0, -400)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ca4kj")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_kfnb0")
+max_health = 600.0
+
+[node name="Bar" parent="." node_paths=PackedStringArray("HealthComponent") instance=ExtResource("3_ii0eo")]
+offset_left = -145.0
+offset_top = -178.0
+offset_right = 145.0
+offset_bottom = -158.0
+HealthComponent = NodePath("../HealthComponent")
+
+[node name="Boss" type="Sprite2D" parent="."]
+modulate = Color(6.436235, 1.0217451, 1.0217451, 1)
+scale = Vector2(0.615, 0.615)
+texture = ExtResource("4_s4gfq")

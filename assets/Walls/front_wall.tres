@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://c010qp3fybra5"]
+
+[ext_resource type="Shader" uid="uid://ccgeilhh2vp2w" path="res://assets/Walls/pbr_wall.gdshader" id="1_huolu"]
+[ext_resource type="Texture2D" uid="uid://fokv12orgmj1" path="res://assets/rooms/textures/front_wall.png" id="2_f42q2"]
+[ext_resource type="Texture2D" uid="uid://qnbjvxb7001s" path="res://assets/rooms/textures/n_front_wall.png" id="3_6xl31"]
+
+[resource]
+shader = ExtResource("1_huolu")
+shader_parameter/ldir = Vector3(-0.56, 0.555, 1.175)
+shader_parameter/diff = ExtResource("2_f42q2")
+shader_parameter/norm = ExtResource("3_6xl31")

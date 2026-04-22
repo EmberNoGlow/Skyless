@@ -1,0 +1,88 @@
+[gd_scene load_steps=14 format=3 uid="uid://o11ux4p3tb0b"]
+
+[ext_resource type="Script" uid="uid://dxnnjg2ipwmko" path="res://src/main.gd" id="1_5mrjc"]
+[ext_resource type="PackedScene" uid="uid://bifliftehbe1d" path="res://src/player.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://brw3fjlektbul" path="res://src/game_manager.gd" id="2_fyndt"]
+[ext_resource type="Script" uid="uid://m1udftlnvef8" path="res://src/utils/room_generator.gd" id="4_3cfgd"]
+[ext_resource type="PackedScene" uid="uid://cxv6euep2qc08" path="res://assets/rooms/scenes/02.tscn" id="4_fyndt"]
+[ext_resource type="PackedScene" uid="uid://dk5dyj0www6fj" path="res://assets/rooms/scenes/01.tscn" id="5_rlaii"]
+[ext_resource type="PackedScene" uid="uid://cwwqovvusgofr" path="res://assets/rooms/scenes/03.tscn" id="6_kmhfv"]
+[ext_resource type="AudioStream" uid="uid://qqcy1p6brkti" path="res://assets/sound/music/MotifLoop.mp3" id="8_5mrjc"]
+[ext_resource type="Texture2D" uid="uid://8rasgqtp4a7h" path="res://assets/render/door.png" id="9_kf8lf"]
+
+[sub_resource type="Environment" id="Environment_3cfgd"]
+background_mode = 3
+glow_enabled = true
+glow_hdr_threshold = 0.3
+glow_hdr_scale = 1.05
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kf8lf"]
+radius = 159.21367
+
+[sub_resource type="GDScript" id="GDScript_kf8lf"]
+script/source = "extends Area2D
+
+@export var scene = \"res://src/main.tscn\"
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"player\"):
+		body.at()
+		State.player_current_health = body.health_component.current_health
+		State.player_max_health = body.health_component.max_health
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_file(scene)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mgm53"]
+radius = 3756.7876
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_5mrjc")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("2_fyndt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3cfgd")
+
+[node name="bg" type="ColorRect" parent="."]
+offset_left = -41547.32
+offset_top = -28071.0
+offset_right = 41643.32
+offset_bottom = 28461.0
+color = Color(0.29803923, 0.43137255, 0.56078434, 1)
+
+[node name="Room_gen" type="Node2D" parent="."]
+script = ExtResource("4_3cfgd")
+room_templates = Array[PackedScene]([ExtResource("5_rlaii"), ExtResource("4_fyndt"), ExtResource("6_kmhfv")])
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(-432, -725)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_5mrjc")
+autoplay = true
+
+[node name="Door" type="Sprite2D" parent="."]
+position = Vector2(-575, -995)
+texture = ExtResource("9_kf8lf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Door"]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/StaticBody2D"]
+position = Vector2(0, 58)
+shape = SubResource("CircleShape2D_kf8lf")
+metadata/_edit_lock_ = true
+
+[node name="ShapeCast2D" type="Area2D" parent="."]
+position = Vector2(-5000, -5000)
+collision_layer = 2
+collision_mask = 2
+script = SubResource("GDScript_kf8lf")
+scene = "res://assets/rooms/scenes/merc.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShapeCast2D"]
+shape = SubResource("CircleShape2D_mgm53")
+
+[connection signal="body_entered" from="ShapeCast2D" to="ShapeCast2D" method="_on_body_entered"]

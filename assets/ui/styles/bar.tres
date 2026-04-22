@@ -1,0 +1,14 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://brih183lo1314"]
+
+[resource]
+bg_color = Color(0.28060427, 0.41551143, 1, 1)
+border_width_left = 20
+border_width_top = 14
+border_width_right = 20
+border_width_bottom = 6
+border_color = Color(0.16078432, 0.09803922, 0.3019608, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 2
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 2

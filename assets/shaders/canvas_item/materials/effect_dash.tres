@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://sbrp1llgn1wt"]
+
+[ext_resource type="Shader" uid="uid://cs1myslok6wir" path="res://assets/shaders/canvas_item/sprite_sheet_lerp.gdshader" id="1_28sbr"]
+[ext_resource type="Texture2D" uid="uid://b1y6st8qfs7fw" path="res://assets/sprite_sheets/Attacks.png" id="2_28sbr"]
+
+[sub_resource type="Gradient" id="Gradient_28sbr"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.2990654, 0.40186915, 0.5420561, 0.8037383, 1)
+colors = PackedColorArray(0, 0.29543713, 0.44547725, 0, 0, 0, 0.012920001, 0.731, 0, 0, 0, 1, 0.43856493, 0.18130085, 0.19605523, 1, 1.1651368, 0.9819117, 1.0735244, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xv5in"]
+gradient = SubResource("Gradient_28sbr")
+width = 32
+use_hdr = true
+
+[resource]
+shader = ExtResource("1_28sbr")
+shader_parameter/frames = 8
+shader_parameter/animation_progress = 0.4800000228
+shader_parameter/sprite_sheet = ExtResource("2_28sbr")
+shader_parameter/gradient = SubResource("GradientTexture1D_xv5in")
+shader_parameter/y_offset = 0.815
+shader_parameter/y_size = 0.2

@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://besm7xkwmjy7l"]
+
+[ext_resource type="Script" uid="uid://dgmpedbdp3a2f" path="res://src/enemies/simple_enemy.gd" id="1_64n44"]
+[ext_resource type="Texture2D" uid="uid://duhrh017r4d0y" path="res://icon.svg" id="2_81b7b"]
+[ext_resource type="Script" uid="uid://6vo4ujpegyq3" path="res://src/health_component.gd" id="3_3may5"]
+[ext_resource type="PackedScene" uid="uid://bwm1u73cjyoeb" path="res://src/utils/bar.tscn" id="4_tlm57"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_81b7b"]
+radius = 20.0
+
+[node name="SimpleEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_64n44")
+PATROL_SPEED = null
+CHASE_SPEED = null
+DAMAGE = null
+ATTACK_INTERVAL = null
+DETECTION_RADIUS = null
+LOSE_INTEREST_RADIUS = null
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_3may5")
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(2.4980874, 0, 0, 1)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("2_81b7b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_81b7b")
+
+[node name="Bar" parent="." node_paths=PackedStringArray("HealthComponent") instance=ExtResource("4_tlm57")]
+offset_left = -70.0
+offset_top = -55.0
+offset_right = 70.0
+offset_bottom = -35.0
+HealthComponent = NodePath("../HealthComponent")

@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxo1t0yqrre5e"]
+
+[ext_resource type="Script" uid="uid://dw3m46gv76xuc" path="res://src/camera_shaker.gd" id="1_xx8j4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rq7o7"]
+noise_type = 5
+frequency = 0.024
+fractal_octaves = 10
+fractal_lacunarity = 2.075
+fractal_gain = 0.81
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nrj4s"]
+noise_type = 5
+fractal_gain = 0.725
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rclot"]
+noise_type = 5
+fractal_octaves = 10
+fractal_lacunarity = 2.085
+fractal_gain = 1.065
+
+[node name="Camera2D" type="Camera2D"]
+process_mode = 3
+ignore_rotation = false
+zoom = Vector2(0.5, 0.5)
+script = ExtResource("1_xx8j4")
+max_offset = Vector2(30, 30)
+max_roll = 0.2
+noise = SubResource("FastNoiseLite_rq7o7")
+trauma_power = 2.5
+noise_scale = 3.0
+rotation_noise = SubResource("FastNoiseLite_nrj4s")
+x_offset_noise = SubResource("FastNoiseLite_rclot")
+y_offset_noise = SubResource("FastNoiseLite_rclot")

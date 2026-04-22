@@ -1,0 +1,244 @@
+[gd_scene load_steps=19 format=3 uid="uid://bifliftehbe1d"]
+
+[ext_resource type="Script" uid="uid://b0n6duo886bob" path="res://src/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://6vo4ujpegyq3" path="res://src/health_component.gd" id="2_rq7o7"]
+[ext_resource type="Shader" uid="uid://dauuv1s3tgnep" path="res://assets/shaders/canvas_item/chromatic_abberation.gdshader" id="4_bktlc"]
+[ext_resource type="Shader" uid="uid://qgt2gjr4uqb0" path="res://assets/shaders/canvas_item/motion_blur.gdshader" id="4_rq7o7"]
+[ext_resource type="Script" uid="uid://b4vjcqmwdqnxo" path="res://src/player_3d_contr.gd" id="5_nrj4s"]
+[ext_resource type="PackedScene" uid="uid://bwm1u73cjyoeb" path="res://src/utils/bar.tscn" id="6_21lrq"]
+[ext_resource type="PackedScene" uid="uid://bweqaswjyws68" path="res://src/slash_effect.tscn" id="6_ndfpv"]
+[ext_resource type="PackedScene" uid="uid://boxhynusf4yyh" path="res://assets/3d/player/player3d.tscn" id="6_rq7o7"]
+[ext_resource type="PackedScene" uid="uid://dk48q8fp35f46" path="res://src/lunge_effect.tscn" id="7_dxtnc"]
+[ext_resource type="StyleBox" uid="uid://ds1s35wm3pm0j" path="res://assets/ui/styles/overbar.tres" id="8_hclnh"]
+[ext_resource type="AudioStream" uid="uid://c8ufp4n13am2a" path="res://assets/sound/ost/02.Death.mp3" id="9_rclot"]
+[ext_resource type="PackedScene" uid="uid://co0oqt4fdplj6" path="res://src/menu.tscn" id="10_hclnh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rq7o7"]
+radius = 31.75
+height = 135.9
+
+[sub_resource type="Gradient" id="Gradient_rclot"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.096296296, 0.34814814, 0.7185185)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.7254902, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hclnh"]
+gradient = SubResource("Gradient_rclot")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nrj4s"]
+shader = ExtResource("4_rq7o7")
+shader_parameter/quality = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pg28d"]
+shader = ExtResource("4_bktlc")
+shader_parameter/levels = 3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_21lrq"]
+radius = 180.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_onrkg")
+FRICTION = 4500.0
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_rq7o7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_rq7o7")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 47)
+scale = Vector2(2.125, 1.9374999)
+texture = SubResource("GradientTexture2D_hclnh")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -216.44
+offset_top = -216.44
+offset_right = -176.44
+offset_bottom = -176.44
+metadata/_edit_lock_ = true
+
+[node name="SVC" parent="Control" instance=ExtResource("6_rq7o7")]
+material = SubResource("ShaderMaterial_nrj4s")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.559998
+offset_top = -31.559998
+offset_right = 409.32
+offset_bottom = 401.32
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_nrj4s")
+metadata/_edit_lock_ = true
+
+[node name="Control" type="Control" parent="Control"]
+anchors_preset = 0
+offset_left = 70.56
+offset_top = 70.56
+offset_right = 355.44
+offset_bottom = 355.44
+
+[node name="SlashAnimControl" type="Control" parent="Control/Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2.5599976
+offset_top = 3.5599976
+offset_right = 2.5599976
+offset_bottom = 3.5599976
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SlashAnim" parent="Control/Control/SlashAnimControl" instance=ExtResource("6_ndfpv")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -142.12
+offset_top = -134.12
+offset_right = 142.76001
+offset_bottom = 150.76001
+
+[node name="LungeAnimControl" type="Control" parent="Control/Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2.5599976
+offset_top = 3.5599976
+offset_right = 2.5599976
+offset_bottom = 3.5599976
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LungeAnim" parent="Control/Control/LungeAnimControl" instance=ExtResource("7_dxtnc")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 267.593
+offset_top = -28.0
+offset_right = 651.6793
+offset_bottom = 356.08643
+rotation = 2.3561945
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="ChromAbb" type="ColorRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_pg28d")
+instance_shader_parameters/spread = 0.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS:"
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -135.0
+offset_right = 245.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SoulsBalls" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 19.0
+offset_bottom = 42.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.60718703, 0.77970624, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "0 ⚾"
+
+[node name="Control" type="Control" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.0
+offset_top = -13.0
+offset_right = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bar" parent="CanvasLayer/Control/Control" node_paths=PackedStringArray("HealthComponent") instance=ExtResource("6_21lrq")]
+layout_mode = 1
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+theme_override_styles/fill = ExtResource("8_hclnh")
+HealthComponent = NodePath("../../../../HealthComponent")
+
+[node name="hpLabel" type="Label" parent="CanvasLayer/Control/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.60718703, 0.77970624, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+
+[node name="menu" parent="CanvasLayer" instance=ExtResource("10_hclnh")]
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+
+[node name="AttackArea" type="ShapeCast2D" parent="."]
+shape = SubResource("CircleShape2D_21lrq")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="OSTplayer" type="Node" parent="."]
+
+[node name="Die" type="AudioStreamPlayer" parent="OSTplayer"]
+stream = ExtResource("9_rclot")

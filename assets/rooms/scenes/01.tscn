@@ -1,0 +1,124 @@
+[gd_scene load_steps=12 format=3 uid="uid://dk5dyj0www6fj"]
+
+[ext_resource type="Script" uid="uid://dn7opj2ovjwq8" path="res://src/utils/room_contoller.gd" id="1_djm3h"]
+[ext_resource type="Shader" uid="uid://hyo7g4l7t0u1" path="res://assets/shaders/canvas_item/AA.gdshader" id="2_m8nuh"]
+[ext_resource type="Texture2D" uid="uid://bgks3pp0dqtgc" path="res://assets/render/rooms/1.png" id="2_olaat"]
+[ext_resource type="PackedScene" uid="uid://besm7xkwmjy7l" path="res://src/enemies/simple_enemy.tscn" id="2_xhc4n"]
+[ext_resource type="Texture2D" uid="uid://dsmd48a0pmdhq" path="res://assets/render/rooms/1_mask.png" id="4_v4g33"]
+[ext_resource type="Shader" uid="uid://p6wooq6ytiq4" path="res://assets/shaders/canvas_item/alpha_smooth.gdshader" id="4_wutjx"]
+[ext_resource type="Script" uid="uid://e57dcb8bt04" path="res://src/utils/door.gd" id="5_wutjx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4g33"]
+shader = ExtResource("2_m8nuh")
+shader_parameter/FILTER_GAMMA = 1.0
+shader_parameter/COLOR_GAMMA = 1.0
+shader_parameter/tex = ExtResource("2_olaat")
+shader_parameter/px_m = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m8nuh"]
+shader = ExtResource("2_m8nuh")
+shader_parameter/FILTER_GAMMA = 1.0
+shader_parameter/COLOR_GAMMA = 1.0
+shader_parameter/tex = ExtResource("2_olaat")
+shader_parameter/px_m = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ieb6"]
+shader = ExtResource("4_wutjx")
+shader_parameter/edge0 = 0.05
+shader_parameter/edge1 = 0.02
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djm3h"]
+size = Vector2(2121.8562, 2350.2205)
+
+[node name="01" type="Node2D"]
+script = ExtResource("1_djm3h")
+enemy_scenes = Array[PackedScene]([ExtResource("2_xhc4n")])
+
+[node name="Node2D" type="Node2D" parent="."]
+material = SubResource("ShaderMaterial_v4g33")
+scale = Vector2(2, 2)
+
+[node name="Control" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Control"]
+material = SubResource("ShaderMaterial_m8nuh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1123.0
+offset_top = -1123.0
+offset_right = 1123.0
+offset_bottom = 1123.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fog" type="Sprite2D" parent="Node2D"]
+modulate = Color(0.2976415, 0.4294475, 0.5612584, 1)
+material = SubResource("ShaderMaterial_5ieb6")
+scale = Vector2(16, 16)
+texture = ExtResource("4_v4g33")
+
+[node name="Exit_West" type="Marker2D" parent="Node2D"]
+position = Vector2(-1790, 1439.5)
+
+[node name="Door" type="Node2D" parent="Node2D/Exit_West"]
+position = Vector2(1348, -1167)
+script = ExtResource("5_wutjx")
+
+[node name="Exit_North" type="Marker2D" parent="Node2D"]
+position = Vector2(2025.5, 1177)
+
+[node name="Door" type="Node2D" parent="Node2D/Exit_North"]
+position = Vector2(-1523.5, -958.5)
+script = ExtResource("5_wutjx")
+
+[node name="Entry_North" type="Marker2D" parent="Node2D"]
+position = Vector2(-1069.5, -2090.5)
+
+[node name="Door" type="Node2D" parent="Node2D/Entry_North"]
+position = Vector2(765, 1576)
+script = ExtResource("5_wutjx")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-834, -1270, -707, -1019, -706, -931, -779, -763, -908, -798, -1022, -677, -634, -490, -621, -313, -476, -141, -499, -44, -572, -2, -686, 19, -734, 110, -677, 144, -620, 163, -625, 249, -674, 307, -772, 306, -836, 344, -920, 479, -983, 516, -1064, 511, -1143, 596, -1282, 595, -1939, -370)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-628, -1306, -504, -1024, -322, -874, -103, -796, -11, -697, 175, -564, 308, -514, 377, -383, 715, -296, 952, -256, 995, -130, 955, -39, 1008, 64, 1098, 82, 1098, 129, 1000, 171, 1011, 264, 1100, 396, 1385, 567, 1975, -206, 120, -1677)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-1062, 893, -972, 890, -923, 788, -932, 695, -726, 529, -614, 558, -496, 524, -376, 607, -363, 796, -172, 987, -114, 1150, 21, 1143, 93, 1098, -50, 920, -9, 839, 132, 742, 70, 655, 78, 513, 181, 374, 312, 438, 364, 312, 460, 290, 514, 305, 571, 267, 644, 286, 674, 339, 679, 410, 734, 431, 816, 380, 904, 431, 983, 442, 1038, 496, 1037, 555, 1165, 595, 1285, 710, -170, 1992)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="1" type="Node2D" parent="SpawnPoints"]
+position = Vector2(791, -54)
+
+[node name="2" type="Node2D" parent="SpawnPoints"]
+position = Vector2(-172, 755)
+
+[node name="3" type="Node2D" parent="SpawnPoints"]
+position = Vector2(-429, 169)
+
+[node name="4" type="Node2D" parent="SpawnPoints"]
+position = Vector2(234, 184)
+
+[node name="RoomTrigger" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomTrigger"]
+position = Vector2(44, -60)
+rotation = -0.70685834
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_djm3h")
+metadata/_edit_lock_ = true

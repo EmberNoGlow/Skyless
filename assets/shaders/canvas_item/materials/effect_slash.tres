@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://v626luwe5j0g"]
+
+[ext_resource type="Shader" uid="uid://cs1myslok6wir" path="res://assets/shaders/canvas_item/sprite_sheet_lerp.gdshader" id="1_3x675"]
+[ext_resource type="Texture2D" uid="uid://dmo668s1vk4ly" path="res://assets/sprite_sheets/effects.png" id="2_17ba4"]
+
+[sub_resource type="Gradient" id="Gradient_6byld"]
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0, 0.1495327, 0.35514018, 0.5981308, 0.6728972)
+colors = PackedColorArray(0, 0, 0, 0, 0.11207495, 0, 0, 0.87600005, 0.43016636, 0, 0, 1, 0.53906786, 0.7438551, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cmcx6"]
+gradient = SubResource("Gradient_6byld")
+width = 32
+
+[resource]
+shader = ExtResource("1_3x675")
+shader_parameter/frames = 8
+shader_parameter/animation_progress = 0.0
+shader_parameter/sprite_sheet = ExtResource("2_17ba4")
+shader_parameter/gradient = SubResource("GradientTexture1D_cmcx6")
+shader_parameter/y_offset = 0.0
+shader_parameter/y_size = 0.25

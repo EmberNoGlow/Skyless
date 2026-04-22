@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxcwuglqmga4j"]
+
+[ext_resource type="Texture2D" uid="uid://dmfnx0kmpk5nl" path="res://assets/sprite_sheets/MapleTree_Leaves_BW.png" id="1_2klnc"]
+[ext_resource type="Script" uid="uid://dwe5n4veuvk8j" path="res://src/projectile.gd" id="1_dve2u"]
+
+[sub_resource type="Gradient" id="Gradient_2klnc"]
+offsets = PackedFloat32Array(0, 0.12781955, 0.46616542, 0.7368421, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.29873255, 0.021000003, 0.021000003, 1, 0.39, 0.26909998, 0.26909998, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2klnc"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dve2u"]
+radius = 250.0
+
+[node name="Projectile" type="Node2D"]
+script = ExtResource("1_dve2u")
+SPEED = 100.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 32
+texture = ExtResource("1_2klnc")
+lifetime = 0.2
+gravity = Vector2(0, 0)
+angle_min = -62.0
+angle_max = 93.5
+scale_amount_max = 1.35
+color_ramp = SubResource("Gradient_2klnc")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_2klnc")
+
+[node name="Detect" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detect"]
+shape = SubResource("CircleShape2D_dve2u")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Detect" to="." method="_on_detect_body_entered"]

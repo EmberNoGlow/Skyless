@@ -1,0 +1,231 @@
+[gd_scene load_steps=26 format=3 uid="uid://d2qj2wsstt71j"]
+
+[ext_resource type="Shader" uid="uid://hyo7g4l7t0u1" path="res://assets/shaders/canvas_item/AA.gdshader" id="3_vjgna"]
+[ext_resource type="Texture2D" uid="uid://bgks3pp0dqtgc" path="res://assets/render/rooms/1.png" id="4_njyej"]
+[ext_resource type="Texture2D" uid="uid://115y70ocvwja" path="res://assets/render/rooms/3.png" id="5_botft"]
+[ext_resource type="Shader" uid="uid://p6wooq6ytiq4" path="res://assets/shaders/canvas_item/alpha_smooth.gdshader" id="6_d0ehs"]
+[ext_resource type="Texture2D" uid="uid://8rasgqtp4a7h" path="res://assets/render/door.png" id="6_kj2vb"]
+[ext_resource type="PackedScene" uid="uid://dts4u38uxb25v" path="res://src/merc.tscn" id="7_6hgoa"]
+[ext_resource type="PackedScene" uid="uid://bifliftehbe1d" path="res://src/player.tscn" id="7_k4n0l"]
+[ext_resource type="Texture2D" uid="uid://dv2tg8am7c7d4" path="res://assets/render/rooms/3_mask.png" id="7_l1033"]
+[ext_resource type="AudioStream" uid="uid://bi063gy7nq83a" path="res://assets/sound/ost/03.UnderThisSky.mp3" id="8_ewd7j"]
+[ext_resource type="PackedScene" uid="uid://vq3clkpct7pv" path="res://assets/3d/mech/George.tscn" id="9_vjgna"]
+[ext_resource type="PackedScene" uid="uid://b4fw6fxg18hqw" path="res://src/prizes/raylan.tscn" id="11_njyej"]
+
+[sub_resource type="Environment" id="Environment_k4n0l"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.55
+glow_bloom = 0.5
+glow_hdr_threshold = 0.1
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4g33"]
+shader = ExtResource("3_vjgna")
+shader_parameter/FILTER_GAMMA = 1.0
+shader_parameter/COLOR_GAMMA = 1.0
+shader_parameter/tex = ExtResource("4_njyej")
+shader_parameter/px_m = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxxpm"]
+shader = ExtResource("3_vjgna")
+shader_parameter/FILTER_GAMMA = 1.0
+shader_parameter/COLOR_GAMMA = 1.0
+shader_parameter/tex = ExtResource("5_botft")
+shader_parameter/px_m = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ieb6"]
+shader = ExtResource("6_d0ehs")
+shader_parameter/edge0 = 0.02
+shader_parameter/edge1 = 0.025
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k4n0l"]
+radius = 159.21367
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjgna"]
+size = Vector2(433.02762, 719.266)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_k4n0l"]
+blend_mode = 4
+
+[sub_resource type="Gradient" id="Gradient_6hgoa"]
+offsets = PackedFloat32Array(0.2074074, 0.5555556)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vjgna"]
+gradient = SubResource("Gradient_6hgoa")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vjgna"]
+offsets = PackedFloat32Array(0, 0.15463917, 0.78350514, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_njyej"]
+gradient = SubResource("Gradient_vjgna")
+width = 16
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_njyej"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(500, 500, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, -30, 0)
+scale_min = 6.15
+scale_max = 6.15
+color = Color(2.537468, 1.0999384, 0.325884, 1)
+color_ramp = SubResource("GradientTexture1D_njyej")
+
+[sub_resource type="GDScript" id="GDScript_njyej"]
+script/source = "extends Area2D
+
+@export var scene = \"res://src/boss_fight.tscn\"
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"player\"):
+		body.at()
+		State.player_current_health = body.health_component.current_health
+		State.player_max_health = body.health_component.max_health
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_file(scene)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_botft"]
+radius = 166.23
+
+[node name="03" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_k4n0l")
+
+[node name="bg" type="ColorRect" parent="."]
+offset_left = -41547.32
+offset_top = -28071.0
+offset_right = 41643.32
+offset_bottom = 28461.0
+color = Color(0.22352941, 0.19607843, 0.39607844, 1)
+
+[node name="Node2D" type="Node2D" parent="."]
+material = SubResource("ShaderMaterial_v4g33")
+scale = Vector2(2, 2)
+
+[node name="Control" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/Control"]
+material = SubResource("ShaderMaterial_yxxpm")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1123.0
+offset_top = -1123.0
+offset_right = 1123.0
+offset_bottom = 1123.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fog" type="Sprite2D" parent="Node2D"]
+modulate = Color(0.22171643, 0.19706866, 0.3946422, 1)
+material = SubResource("ShaderMaterial_5ieb6")
+scale = Vector2(16, 16)
+texture = ExtResource("7_l1033")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-1041, 1202, -597, 848, -327, 670, -338, 514, -264, 451, -282, 338, -237, 247, -263, 1, -231, -68, -275, -164, -391, -206, -798, -142, -895, -48, -1050, -68, -1182, 35, -1678, 168)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-1440, -719, -1377, -512, -1263, -483, -1248, -359, -1002, -283, -763, -320, -439, -543, -394, -644, -296, -722, -244, -844, -153, -875, 21, -833, 101, -777, 288, -767, 408, -828, 403, -961, 611, -1189, 679, -1442, 599, -1658, 203, -1944, -231, -1706, -1401, -1126)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-627, 1520, -331, 1186, -268, 1059, -203, 917, -72, 903, 16, 809, 290, 936, 352, 980, 450, 905, 591, 917, 632, 691, 751, 635, 726, 500, 739, 426, 617, 468, 478, 415, 344, 290, 334, 181, 358, 66, 318, -21, 412, -187, 443, -294, 404, -348, 484, -468, 526, -652, 627, -706, 619, -813, 702, -945, 832, -1027, 1200, -915, 1908, 774, 28, 1696)
+
+[node name="Door" type="Sprite2D" parent="."]
+position = Vector2(-601, -377)
+texture = ExtResource("6_kj2vb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Door"]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/StaticBody2D"]
+position = Vector2(0, 58)
+shape = SubResource("CircleShape2D_k4n0l")
+metadata/_edit_lock_ = true
+
+[node name="Door2" type="Sprite2D" parent="."]
+position = Vector2(-395, 914)
+texture = ExtResource("6_kj2vb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Door2"]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door2/StaticBody2D"]
+position = Vector2(0, 58)
+shape = SubResource("CircleShape2D_k4n0l")
+metadata/_edit_lock_ = true
+
+[node name="Merc" parent="." instance=ExtResource("7_6hgoa")]
+position = Vector2(-273, -475.99997)
+scale = Vector2(0.81, 0.81)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("7_k4n0l")]
+position = Vector2(-172, 752)
+
+[node name="SubViewportContainer" parent="." instance=ExtResource("9_vjgna")]
+offset_left = -373.0
+offset_top = -888.0
+offset_right = 651.0
+offset_bottom = 136.0
+scale = Vector2(0.545, 0.545)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="SubViewportContainer"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewportContainer/StaticBody2D"]
+position = Vector2(511.92664, 489.90833)
+shape = SubResource("RectangleShape2D_vjgna")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("CanvasItemMaterial_k4n0l")
+offset_left = -7423.912
+offset_top = -7038.0
+offset_right = 6916.912
+offset_bottom = 7078.0
+color = Color(0.27638, 0.031199992, 0.39, 0.05490196)
+metadata/_edit_lock_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_ewd7j")
+pitch_scale = 2.4
+autoplay = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(47, -257)
+amount = 32
+texture = SubResource("GradientTexture2D_vjgna")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_njyej")
+
+[node name="Impro" parent="." instance=ExtResource("11_njyej")]
+position = Vector2(285, -285)
+
+[node name="ShapeCast2D" type="Area2D" parent="."]
+position = Vector2(615.71, -1007.73)
+collision_layer = 2
+collision_mask = 2
+script = SubResource("GDScript_njyej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShapeCast2D"]
+shape = SubResource("CircleShape2D_botft")
+
+[connection signal="body_entered" from="ShapeCast2D" to="ShapeCast2D" method="_on_body_entered"]
